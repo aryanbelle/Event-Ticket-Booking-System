@@ -1,0 +1,7 @@
+{
+  "name": "@etb/client",
+  "version": "0.1.0",
+  "private": true,
+  "description": "React SPA for the Event Ticket Booking System.",
+  "type": "module"
+}

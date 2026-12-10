@@ -1,11 +1,11 @@
 import bcrypt from 'bcryptjs';
 import { env } from '../../config/env';
 import { User } from '../../models/User';
-import type { UserRole } from '../../models/User';
+import type { UserDocument, UserRole } from '../../models/User';
 import { AppError } from '../../utils/AppError';
 import { signAccessToken } from '../../utils/jwt';
 import { isDuplicateKeyError } from '../../utils/mongoErrors';
-import type { RegisterInput } from './auth.schemas';
+import type { LoginInput, RegisterInput } from './auth.schemas';
 
 export interface PublicUser {
   id: string;
@@ -14,14 +14,29 @@ export interface PublicUser {
   role: UserRole;
 }
 
-export interface RegistrationResult {
+export interface AuthResult {
   user: PublicUser;
   token: string;
 }
 
 const EMAIL_IN_USE_MESSAGE = 'An account with this email already exists';
+const INVALID_CREDENTIALS_MESSAGE = 'Invalid email or password';
 
-export const registerUser = async (input: RegisterInput): Promise<RegistrationResult> => {
+const toAuthResult = (user: UserDocument): AuthResult => {
+  const userId = String(user._id);
+
+  return {
+    user: {
+      id: userId,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    },
+    token: signAccessToken({ sub: userId, role: user.role }),
+  };
+};
+
+export const registerUser = async (input: RegisterInput): Promise<AuthResult> => {
   const existingUser = await User.exists({ email: input.email });
 
   if (existingUser) {
@@ -38,17 +53,7 @@ export const registerUser = async (input: RegisterInput): Promise<RegistrationRe
       role: 'user',
     });
 
-    const userId = String(user._id);
-
-    return {
-      user: {
-        id: userId,
-        name: user.name,
-        email: user.email,
-        role: user.role,
-      },
-      token: signAccessToken({ sub: userId, role: user.role }),
-    };
+    return toAuthResult(user);
   } catch (error) {
     if (isDuplicateKeyError(error)) {
       throw new AppError(409, 'EMAIL_IN_USE', EMAIL_IN_USE_MESSAGE);
@@ -56,4 +61,20 @@ export const registerUser = async (input: RegisterInput): Promise<RegistrationRe
 
     throw error;
   }
+};
+
+export const loginUser = async (input: LoginInput): Promise<AuthResult> => {
+  const user = await User.findOne({ email: input.email }).select('+passwordHash').exec();
+
+  if (!user) {
+    throw new AppError(401, 'INVALID_CREDENTIALS', INVALID_CREDENTIALS_MESSAGE);
+  }
+
+  const passwordMatches = await bcrypt.compare(input.password, user.passwordHash);
+
+  if (!passwordMatches) {
+    throw new AppError(401, 'INVALID_CREDENTIALS', INVALID_CREDENTIALS_MESSAGE);
+  }
+
+  return toAuthResult(user);
 };

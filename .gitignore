@@ -18,6 +18,9 @@ github.txt
 # Documentation
 PROJECT.md
 
+# Local session artifacts
+session-*.md
+
 # Logs
 logs/
 *.log

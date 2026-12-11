@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import { afterAll, beforeAll, beforeEach } from 'vitest';
 import { env } from '../src/config/env';
+import { Booking } from '../src/models/Booking';
 import { Event } from '../src/models/Event';
 import { User } from '../src/models/User';
 
@@ -22,6 +23,7 @@ beforeAll(async () => {
 
   await User.init();
   await Event.init();
+  await Booking.init();
 });
 
 beforeEach(async () => {

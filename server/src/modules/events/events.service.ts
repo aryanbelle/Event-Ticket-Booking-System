@@ -25,7 +25,7 @@ const eventCodeInUse = (): AppError =>
 
 const eventNotFound = (): AppError => new AppError(404, 'EVENT_NOT_FOUND', EVENT_NOT_FOUND_MESSAGE);
 
-const toEventResponse = (event: EventDocument): EventResponse => ({
+export const toEventResponse = (event: EventDocument): EventResponse => ({
   id: String(event._id),
   eventCode: event.eventCode,
   name: event.name,

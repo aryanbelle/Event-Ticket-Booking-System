@@ -1,0 +1,206 @@
+import { AnimatePresence, motion } from 'motion/react';
+import { Loader2, Search, SlidersHorizontal, X } from '@/components/brand/icons';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { categoryMeta } from '@/lib/categories';
+import type { EventFilterState } from '@/lib/event-filters';
+import { EVENT_CATEGORIES } from '@/lib/types';
+import { cn } from '@/lib/utils';
+
+interface EventFiltersProps {
+  filters: EventFilterState;
+  advancedOpen: boolean;
+  activeFilterCount: number;
+  resultCount?: number;
+  isFetching: boolean;
+  onChange: (patch: Partial<EventFilterState>) => void;
+  onAdvancedOpenChange: (open: boolean) => void;
+  onClear: () => void;
+}
+
+export function EventFilters({
+  filters,
+  advancedOpen,
+  activeFilterCount,
+  resultCount,
+  isFetching,
+  onChange,
+  onAdvancedOpenChange,
+  onClear,
+}: EventFiltersProps) {
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-col gap-3 md:flex-row md:items-center">
+        <div className="relative flex-1">
+          <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            value={filters.name}
+            onChange={(event) => onChange({ name: event.target.value })}
+            placeholder="Search events by name…"
+            aria-label="Search events by name"
+            className="h-11 rounded-2xl border-white/10 bg-white/[0.035] pr-10 pl-11 text-base shadow-inner shadow-black/20"
+          />
+          {filters.name && (
+            <button
+              type="button"
+              onClick={() => onChange({ name: '' })}
+              className="absolute top-1/2 right-3 grid size-6 -translate-y-1/2 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-white/10 hover:text-foreground"
+              aria-label="Clear search"
+            >
+              <X className="size-3.5" />
+            </button>
+          )}
+        </div>
+        <Button
+          type="button"
+          variant="outline"
+          className="h-11 rounded-2xl border-white/10 bg-white/[0.035] px-4"
+          onClick={() => onAdvancedOpenChange(!advancedOpen)}
+          aria-expanded={advancedOpen}
+        >
+          <SlidersHorizontal className="size-4" />
+          Filters
+          {activeFilterCount > 0 && (
+            <Badge className="ml-1 bg-primary text-primary-foreground">{activeFilterCount}</Badge>
+          )}
+        </Button>
+      </div>
+
+      <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <button
+          type="button"
+          onClick={() => onChange({ category: 'all' })}
+          className={cn(
+            'inline-flex h-9 shrink-0 items-center gap-2 rounded-full border px-3.5 text-sm font-medium transition-all',
+            filters.category === 'all'
+              ? 'border-primary/40 bg-primary/15 text-primary shadow-sm shadow-primary/10'
+              : 'border-white/10 bg-white/[0.025] text-muted-foreground hover:border-white/20 hover:text-foreground',
+          )}
+        >
+          All events
+        </button>
+        {EVENT_CATEGORIES.map((category) => {
+          const meta = categoryMeta[category];
+          const Icon = meta.icon;
+
+          return (
+            <button
+              key={category}
+              type="button"
+              onClick={() => onChange({ category })}
+              className={cn(
+                'inline-flex h-9 shrink-0 items-center gap-2 rounded-full border px-3.5 text-sm font-medium transition-all',
+                filters.category === category
+                  ? 'border-primary/40 bg-primary/15 text-primary shadow-sm shadow-primary/10'
+                  : 'border-white/10 bg-white/[0.025] text-muted-foreground hover:border-white/20 hover:text-foreground',
+              )}
+            >
+              <Icon className="size-3.5" />
+              {meta.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <AnimatePresence initial={false}>
+        {advancedOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+            className="overflow-hidden"
+          >
+            <div className="grid gap-4 rounded-2xl border border-white/10 bg-white/[0.025] p-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="space-y-1.5">
+                <Label htmlFor="filter-venue">Venue</Label>
+                <Input
+                  id="filter-venue"
+                  value={filters.venue}
+                  onChange={(event) => onChange({ venue: event.target.value })}
+                  placeholder="Any venue"
+                  className="h-10 rounded-xl border-white/10 bg-black/15"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="filter-from">From date</Label>
+                <Input
+                  id="filter-from"
+                  type="date"
+                  value={filters.from}
+                  onChange={(event) => onChange({ from: event.target.value })}
+                  className="h-10 rounded-xl border-white/10 bg-black/15"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="filter-to">To date</Label>
+                <Input
+                  id="filter-to"
+                  type="date"
+                  value={filters.to}
+                  onChange={(event) => onChange({ to: event.target.value })}
+                  className="h-10 rounded-xl border-white/10 bg-black/15"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="filter-min-price">Min price (₹)</Label>
+                <Input
+                  id="filter-min-price"
+                  type="number"
+                  min={0}
+                  value={filters.minPrice}
+                  onChange={(event) => onChange({ minPrice: event.target.value })}
+                  placeholder="0"
+                  className="h-10 rounded-xl border-white/10 bg-black/15"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="filter-max-price">Max price (₹)</Label>
+                <Input
+                  id="filter-max-price"
+                  type="number"
+                  min={0}
+                  value={filters.maxPrice}
+                  onChange={(event) => onChange({ maxPrice: event.target.value })}
+                  placeholder="Any"
+                  className="h-10 rounded-xl border-white/10 bg-black/15"
+                />
+              </div>
+              <div className="flex items-end">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  className="h-10 w-full rounded-xl text-muted-foreground hover:text-foreground"
+                  onClick={onClear}
+                >
+                  <X className="size-4" />
+                  Clear all filters
+                </Button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <div className="flex min-h-5 items-center gap-2 text-xs text-muted-foreground">
+        {typeof resultCount === 'number' && (
+          <span>
+            {resultCount} {resultCount === 1 ? 'event' : 'events'} found
+          </span>
+        )}
+        {isFetching && <Loader2 className="size-3.5 animate-spin text-primary" />}
+        {activeFilterCount > 0 && (
+          <button
+            type="button"
+            onClick={onClear}
+            className="ml-auto text-primary transition-colors hover:text-primary/80"
+          >
+            Reset filters
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}

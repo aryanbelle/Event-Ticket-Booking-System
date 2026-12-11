@@ -20,7 +20,9 @@
     "db:ping": "tsx src/scripts/dbPing.ts",
     "db:ping:test": "tsx src/scripts/dbPing.ts --test",
     "seed:admin": "tsx src/scripts/seedAdmin.ts",
-    "seed:admin:test": "tsx src/scripts/seedAdmin.ts --test"
+    "seed:admin:test": "tsx src/scripts/seedAdmin.ts --test",
+    "seed:demo": "tsx src/scripts/seedDemoEvents.ts",
+    "seed:demo:test": "tsx src/scripts/seedDemoEvents.ts --test"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

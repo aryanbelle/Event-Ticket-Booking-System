@@ -16,6 +16,8 @@
     "test:coverage": "npm run test:coverage --workspaces --if-present",
     "seed:admin": "npm run seed:admin --workspace server",
     "seed:admin:test": "npm run seed:admin:test --workspace server",
+    "seed:demo": "npm run seed:demo --workspace server",
+    "seed:demo:test": "npm run seed:demo:test --workspace server",
     "lint": "npm run lint --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "format": "prettier --write .",

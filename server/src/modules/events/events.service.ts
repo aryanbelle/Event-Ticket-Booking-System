@@ -70,6 +70,18 @@ export const createEvent = async (input: CreateEventInput): Promise<EventRespons
   }
 };
 
+export const getEventById = async (id: string): Promise<EventResponse> => {
+  ensureValidId(id);
+
+  const event = await Event.findById(id).exec();
+
+  if (!event) {
+    throw eventNotFound();
+  }
+
+  return toEventResponse(event);
+};
+
 export const listUpcomingEvents = async (): Promise<EventResponse[]> => {
   const events = await Event.find({ startsAt: { $gt: new Date() } })
     .sort({ startsAt: 1 })

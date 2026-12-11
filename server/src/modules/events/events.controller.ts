@@ -2,6 +2,7 @@ import type { RequestHandler } from 'express';
 import {
   createEvent,
   deleteEvent,
+  getEventById,
   listUpcomingEvents,
   searchEvents,
   updateEvent,
@@ -25,6 +26,11 @@ export const search: RequestHandler = async (_req, res) => {
   const query = res.locals.query as SearchEventsQuery;
   const events = await searchEvents(query);
   res.status(200).json({ events });
+};
+
+export const getOne: RequestHandler<{ id: string }> = async (req, res) => {
+  const event = await getEventById(req.params.id);
+  res.status(200).json({ event });
 };
 
 export const update: RequestHandler<{ id: string }, unknown, UpdateEventInput> = async (

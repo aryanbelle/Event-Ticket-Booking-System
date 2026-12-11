@@ -66,9 +66,11 @@ export function BookingsPage() {
     return { upcoming, past, cancelled };
   }, [bookings]);
 
-  const totalSpend = bookings
-    .filter((booking) => booking.status === 'confirmed')
-    .reduce((total, booking) => total + booking.totalPrice, 0);
+  const confirmedBookings = useMemo(
+    () => bookings.filter((booking) => booking.status === 'confirmed'),
+    [bookings],
+  );
+  const totalSpend = confirmedBookings.reduce((total, booking) => total + booking.totalPrice, 0);
 
   const cancelMutation = useMutation({
     mutationFn: (bookingId: string) => cancelBooking(bookingId),
@@ -86,7 +88,7 @@ export function BookingsPage() {
   });
 
   const stats = [
-    { label: 'Total bookings', value: String(bookings.length), icon: Ticket },
+    { label: 'Confirmed bookings', value: String(confirmedBookings.length), icon: Ticket },
     { label: 'Upcoming nights', value: String(groups.upcoming.length), icon: CalendarDays },
     { label: 'Total spent', value: formatPrice(totalSpend), icon: CreditCard },
   ];

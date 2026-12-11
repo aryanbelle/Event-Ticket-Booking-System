@@ -120,6 +120,11 @@ export const getEvents = async (): Promise<EventItem[]> => {
   return result.events;
 };
 
+export const getEvent = async (eventId: string): Promise<EventItem> => {
+  const result = await request<{ event: EventItem }>(`/events/${eventId}`);
+  return result.event;
+};
+
 export const searchEvents = async (filters: SearchFilters): Promise<EventItem[]> => {
   const params = new URLSearchParams();
 

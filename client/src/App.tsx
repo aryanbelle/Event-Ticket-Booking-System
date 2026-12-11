@@ -7,6 +7,7 @@ import { Toaster } from '@/components/ui/sonner';
 import { ApiError } from '@/lib/api';
 import { AuthProvider } from '@/providers/auth-provider';
 import { BookingsPage } from '@/pages/bookings-page';
+import { EventDetailPage } from '@/pages/event-detail-page';
 import { EventsPage } from '@/pages/events-page';
 import { LandingPage } from '@/pages/landing-page';
 import { LoginPage } from '@/pages/login-page';
@@ -55,6 +56,7 @@ export function App() {
             <Route element={<RequireAuth />}>
               <Route element={<AppShell />}>
                 <Route path="/events" element={<EventsPage />} />
+                <Route path="/events/:id" element={<EventDetailPage />} />
                 <Route path="/bookings" element={<BookingsPage />} />
                 <Route path="/manage" element={<ManageEventsPage />} />
               </Route>

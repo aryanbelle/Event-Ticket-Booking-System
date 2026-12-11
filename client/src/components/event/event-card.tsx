@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, CalendarDays, MapPin, Ticket, Users } from '@/components/brand/icons';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -29,19 +30,30 @@ export function EventCard({ event, featured = false }: EventCardProps) {
             </span>
           )}
 
-          <EventCover
-            category={event.category}
-            eventCode={event.eventCode}
-            startsAt={event.startsAt}
-          />
+          <Link
+            to={`/events/${event.id}`}
+            className="block outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            aria-label={`View ${event.name}`}
+          >
+            <EventCover
+              category={event.category}
+              eventCode={event.eventCode}
+              startsAt={event.startsAt}
+            />
+          </Link>
 
           <div className="relative flex flex-1 flex-col p-4 pt-5">
             <span className="absolute top-0 -left-2.5 size-5 -translate-y-1/2 rounded-full bg-background" />
             <span className="absolute top-0 -right-2.5 size-5 -translate-y-1/2 rounded-full bg-background" />
 
             <div className="flex items-start justify-between gap-3">
-              <h3 className="line-clamp-2 font-display text-2xl leading-[0.95] tracking-tight text-foreground">
-                {event.name}
+              <h3 className="font-display text-2xl leading-[0.95] tracking-tight text-foreground">
+                <Link
+                  to={`/events/${event.id}`}
+                  className="line-clamp-2 transition-colors hover:text-primary"
+                >
+                  {event.name}
+                </Link>
               </h3>
               <Badge
                 variant="outline"

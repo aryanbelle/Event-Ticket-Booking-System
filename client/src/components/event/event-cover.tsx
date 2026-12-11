@@ -52,7 +52,7 @@ export function EventCover({
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 border-t border-white/20 p-3.5 pt-2.5">
           <div>
             <p className="font-mono text-[9px] font-semibold tracking-[0.18em] text-white/60 uppercase">
-              Doors open
+              Showtime
             </p>
             <p className="mt-0.5 font-display text-xl leading-none text-white">
               {formatEventDate(startsAt)}

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { CalendarDays, MapPin, Ticket, XCircle } from '@/components/brand/icons';
 import { Button } from '@/components/ui/button';
 import { EventCover } from '@/components/event/event-cover';
@@ -21,12 +22,18 @@ export function BookingCard({ booking, cancelling, onCancel }: BookingCardProps)
       <div className="flex flex-col sm:flex-row">
         <div className="relative w-full shrink-0 border-b border-dashed border-white/20 sm:w-36 sm:border-r sm:border-b-0">
           {event ? (
-            <EventCover
-              category={event.category}
-              eventCode={event.eventCode}
-              compact
-              className="h-full min-h-32"
-            />
+            <Link
+              to={`/events/${event.id}`}
+              className="block h-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              aria-label={`View ${event.name}`}
+            >
+              <EventCover
+                category={event.category}
+                eventCode={event.eventCode}
+                compact
+                className="h-full min-h-32"
+              />
+            </Link>
           ) : (
             <div className="grid h-full min-h-32 place-items-center bg-white/[0.04] text-muted-foreground">
               <Ticket className="size-6" />
@@ -42,7 +49,13 @@ export function BookingCard({ booking, cancelling, onCancel }: BookingCardProps)
             <div className="min-w-0">
               <p className="data-label">Booking / {booking.id.slice(-6).toUpperCase()}</p>
               <h3 className="mt-1 truncate font-display text-xl leading-none">
-                {event?.name ?? 'Event no longer available'}
+                {event ? (
+                  <Link to={`/events/${event.id}`} className="transition-colors hover:text-primary">
+                    {event.name}
+                  </Link>
+                ) : (
+                  'Event no longer available'
+                )}
               </h3>
             </div>
             <span

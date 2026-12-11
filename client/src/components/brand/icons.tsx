@@ -76,6 +76,15 @@ export const Check = (props: IconProps) => (
   </IconBase>
 );
 
+export const Share2 = (props: IconProps) => (
+  <IconBase {...props}>
+    <circle cx="18" cy="5" r="2.5" />
+    <circle cx="6" cy="12" r="2.5" />
+    <circle cx="18" cy="19" r="2.5" />
+    <path d="m8.3 10.8 7.4-4.3M8.3 13.2l7.4 4.3" />
+  </IconBase>
+);
+
 export const ChevronDown = (props: IconProps) => (
   <IconBase {...props}>
     <path d="m5 9 7 7 7-7" />

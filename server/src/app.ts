@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import { env } from './config/env';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler';
 import { authRouter } from './modules/auth/auth.routes';
+import { eventsRouter } from './modules/events/events.routes';
 import { healthRouter } from './modules/health/health.routes';
 
 const allowedOrigins = env.CORS_ORIGIN.split(',')
@@ -24,6 +25,7 @@ export const createApp = (): express.Express => {
 
   app.use('/api/health', healthRouter);
   app.use('/api/auth', authRouter);
+  app.use('/api/events', eventsRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

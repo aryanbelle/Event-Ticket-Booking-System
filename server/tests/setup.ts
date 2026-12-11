@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import { afterAll, beforeAll, beforeEach } from 'vitest';
 import { env } from '../src/config/env';
+import { Event } from '../src/models/Event';
 import { User } from '../src/models/User';
 
 const testUri = env.MONGODB_URI_TEST ?? env.MONGODB_URI;
@@ -20,6 +21,7 @@ beforeAll(async () => {
   }
 
   await User.init();
+  await Event.init();
 });
 
 beforeEach(async () => {

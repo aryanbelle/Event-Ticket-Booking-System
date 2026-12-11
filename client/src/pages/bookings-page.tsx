@@ -95,11 +95,11 @@ export function BookingsPage() {
     <div className="space-y-8">
       <BlurFade>
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.22em] text-primary uppercase">
-            <Sparkles className="size-3.5" />
-            Your plans
+          <div className="inline-flex items-center gap-2 border border-primary/40 bg-primary/10 px-3 py-1.5 font-mono text-[9px] font-semibold tracking-[0.18em] text-foreground uppercase">
+            <Sparkles className="size-3.5 text-primary" />
+            Your plans / Ticket wallet
           </div>
-          <h1 className="mt-2 font-display text-2xl leading-none tracking-tight sm:text-4xl">
+          <h1 className="mt-4 font-display text-3xl leading-[0.9] tracking-tight sm:text-5xl">
             My <span className="text-primary italic">tickets.</span>
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
@@ -113,23 +113,23 @@ export function BookingsPage() {
         <BlurFade delay={0.06}>
           <div className="grid gap-3 sm:grid-cols-3">
             {stats.map((stat) => (
-              <Card
+              <div
                 key={stat.label}
-                className="gap-0 rounded-2xl border border-white/8 bg-white/[0.025] py-0 ring-0"
+                className="relative overflow-hidden border border-white/12 bg-[#0f0a17] p-4"
               >
-                <CardContent className="relative overflow-hidden p-4">
-                  <stat.icon
-                    className="pointer-events-none absolute -right-3 -bottom-4 size-20 text-primary/[0.07]"
-                    strokeWidth={1.2}
-                  />
-                  <div className="relative">
-                    <p className="text-[10px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
-                      {stat.label}
-                    </p>
-                    <p className="mt-1 text-lg font-semibold tracking-tight">{stat.value}</p>
-                  </div>
-                </CardContent>
-              </Card>
+                <stat.icon
+                  className="pointer-events-none absolute -right-3 -bottom-4 size-20 text-primary/[0.07]"
+                  strokeWidth={1.2}
+                />
+                <div className="relative">
+                  <p className="font-mono text-[9px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+                    {stat.label}
+                  </p>
+                  <p className="mt-2 font-display text-3xl leading-none tracking-tight">
+                    {stat.value}
+                  </p>
+                </div>
+              </div>
             ))}
           </div>
         </BlurFade>
@@ -138,18 +138,15 @@ export function BookingsPage() {
       {bookingsQuery.isPending ? (
         <div className="space-y-3">
           {Array.from({ length: 3 }).map((_, index) => (
-            <Card
-              key={index}
-              className="gap-0 rounded-2xl border border-white/8 bg-card/50 py-0 ring-0"
-            >
+            <Card key={index} className="gap-0 border border-white/12 bg-[#0f0a17] py-0 ring-0">
               <CardContent className="flex items-center gap-4 p-4">
-                <Skeleton className="h-20 w-24 rounded-xl bg-white/[0.06]" />
+                <Skeleton className="h-20 w-24 bg-white/[0.06]" />
                 <div className="flex-1 space-y-2">
                   <Skeleton className="h-5 w-2/5 bg-white/[0.06]" />
                   <Skeleton className="h-3.5 w-3/5 bg-white/[0.05]" />
                   <Skeleton className="h-3.5 w-1/3 bg-white/[0.05]" />
                 </div>
-                <Skeleton className="h-9 w-20 rounded-xl bg-white/[0.06]" />
+                <Skeleton className="h-9 w-20 bg-white/[0.06]" />
               </CardContent>
             </Card>
           ))}
@@ -165,23 +162,35 @@ export function BookingsPage() {
           title="No tickets in your pocket yet"
           description="When you book an event, it’ll live right here with everything you need to know."
           action={
-            <Button asChild className="h-10 rounded-xl">
+            <Button asChild className="h-10">
               <Link to="/events">Find an event</Link>
             </Button>
           }
         />
       ) : (
         <Tabs value={tab} onValueChange={(value) => setTab(value as BookingTab)}>
-          <TabsList className="h-10 w-full justify-start sm:w-auto">
-            <TabsTrigger value="upcoming" className="flex-1 px-4 sm:flex-none">
+          <TabsList
+            variant="line"
+            className="h-10 w-full justify-start gap-5 border-b border-white/12 p-0 sm:w-auto"
+          >
+            <TabsTrigger
+              value="upcoming"
+              className="flex-1 rounded-none px-0 font-mono text-[10px] tracking-[0.12em] uppercase after:bg-primary sm:flex-none"
+            >
               Upcoming
               <span className="text-xs text-muted-foreground">{groups.upcoming.length}</span>
             </TabsTrigger>
-            <TabsTrigger value="past" className="flex-1 px-4 sm:flex-none">
+            <TabsTrigger
+              value="past"
+              className="flex-1 rounded-none px-0 font-mono text-[10px] tracking-[0.12em] uppercase after:bg-primary sm:flex-none"
+            >
               Past
               <span className="text-xs text-muted-foreground">{groups.past.length}</span>
             </TabsTrigger>
-            <TabsTrigger value="cancelled" className="flex-1 px-4 sm:flex-none">
+            <TabsTrigger
+              value="cancelled"
+              className="flex-1 rounded-none px-0 font-mono text-[10px] tracking-[0.12em] uppercase after:bg-primary sm:flex-none"
+            >
               Cancelled
               <span className="text-xs text-muted-foreground">{groups.cancelled.length}</span>
             </TabsTrigger>
@@ -203,7 +212,7 @@ export function BookingsPage() {
                 title="No upcoming plans"
                 description="Your calendar is wide open. Let’s fix that with a night worth looking forward to."
                 action={
-                  <Button asChild className="h-10 rounded-xl">
+                  <Button asChild className="h-10">
                     <Link to="/events">Discover events</Link>
                   </Button>
                 }

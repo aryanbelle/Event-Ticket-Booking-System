@@ -21,16 +21,19 @@
   --muted-foreground: oklch(0.68 0.03 285);
   --accent: oklch(0.84 0.14 72);
   --accent-foreground: oklch(0.14 0.02 72);
+  --paper: oklch(0.93 0.035 88);
+  --paper-foreground: oklch(0.12 0.02 285);
+  --ink: oklch(0.09 0.015 285);
   --destructive: oklch(0.66 0.22 25);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 12%);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
   --ring: oklch(0.77 0.17 305 / 60%);
   --chart-1: oklch(0.77 0.17 305);
   --chart-2: oklch(0.84 0.14 72);
   --chart-3: oklch(0.72 0.15 195);
   --chart-4: oklch(0.68 0.19 350);
   --chart-5: oklch(0.75 0.16 140);
-  --radius: 1rem;
+  --radius: 0rem;
   --sidebar: oklch(0.13 0.02 285);
   --sidebar-foreground: oklch(0.97 0.01 285);
   --sidebar-primary: oklch(0.77 0.17 305);
@@ -64,6 +67,9 @@
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
+  --color-paper: var(--paper);
+  --color-paper-foreground: var(--paper-foreground);
+  --color-ink: var(--ink);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -145,9 +151,13 @@
   body {
     @apply min-h-screen bg-background text-foreground antialiased;
     background-image:
-      radial-gradient(52rem 52rem at 12% -8%, oklch(0.42 0.18 300 / 0.2), transparent 62%),
-      radial-gradient(48rem 48rem at 92% 4%, oklch(0.55 0.16 55 / 0.12), transparent 58%),
-      radial-gradient(40rem 40rem at 50% 100%, oklch(0.4 0.14 340 / 0.08), transparent 60%);
+      linear-gradient(to right, oklch(1 0 0 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(1 0 0 / 0.035) 1px, transparent 1px),
+      radial-gradient(64rem 34rem at 50% -12%, oklch(0.4 0.19 305 / 0.24), transparent 68%);
+    background-size:
+      72px 72px,
+      72px 72px,
+      auto;
     background-attachment: fixed;
   }
 
@@ -179,6 +189,41 @@
   ::-webkit-scrollbar-thumb:hover {
     background: oklch(1 0 0 / 24%);
     background-clip: padding-box;
+  }
+}
+
+@layer components {
+  .ticket-cut {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 14px) 0,
+      100% 14px,
+      100% 100%,
+      14px 100%,
+      0 calc(100% - 14px)
+    );
+  }
+
+  .ticket-cut-sm {
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+
+  .micro-label {
+    @apply font-mono text-[10px] font-semibold tracking-[0.2em] text-muted-foreground uppercase;
+  }
+
+  .data-label {
+    @apply font-mono text-[9px] font-semibold tracking-[0.18em] text-muted-foreground/80 uppercase;
+  }
+
+  .stage-rule {
+    background-image: linear-gradient(to right, oklch(1 0 0 / 0.22) 50%, transparent 50%);
+    background-size: 8px 1px;
+    background-repeat: repeat-x;
+  }
+
+  .hard-shadow {
+    box-shadow: 10px 10px 0 0 oklch(0.77 0.17 305 / 0.16);
   }
 }
 

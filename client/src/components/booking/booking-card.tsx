@@ -1,7 +1,5 @@
 import { CalendarDays, MapPin, Ticket, XCircle } from '@/components/brand/icons';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { EventCover } from '@/components/event/event-cover';
 import { formatPrice, formatShortDateTime, isUpcoming } from '@/lib/format';
 import type { BookingItem } from '@/lib/types';
@@ -19,68 +17,72 @@ export function BookingCard({ booking, cancelling, onCancel }: BookingCardProps)
   const canCancel = confirmed && Boolean(event) && isUpcoming(event?.startsAt ?? '');
 
   return (
-    <Card className="gap-0 overflow-hidden rounded-2xl border border-white/8 bg-card/55 py-0 ring-0 backdrop-blur-sm transition-colors hover:border-white/14">
-      <div className="flex flex-col gap-5 p-4 sm:flex-row sm:items-center sm:gap-5">
-        <div className="flex min-w-0 flex-1 items-center gap-4">
-          <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl border border-white/8">
-            {event ? (
-              <EventCover
-                category={event.category}
-                eventCode={event.eventCode}
-                compact
-                className="h-full rounded-none"
-              />
-            ) : (
-              <div className="grid h-full place-items-center bg-gradient-to-br from-white/10 to-white/[0.02] text-muted-foreground">
-                <Ticket className="size-6" />
-              </div>
-            )}
-          </div>
+    <div className="group relative border border-white/15 bg-[#0f0a17] transition-colors hover:border-white/30">
+      <div className="flex flex-col sm:flex-row">
+        <div className="relative w-full shrink-0 border-b border-dashed border-white/20 sm:w-36 sm:border-r sm:border-b-0">
+          {event ? (
+            <EventCover
+              category={event.category}
+              eventCode={event.eventCode}
+              compact
+              className="h-full min-h-32"
+            />
+          ) : (
+            <div className="grid h-full min-h-32 place-items-center bg-white/[0.04] text-muted-foreground">
+              <Ticket className="size-6" />
+            </div>
+          )}
+          <span className="absolute bottom-2 left-2 border border-white/20 bg-black/40 px-1.5 py-0.5 font-mono text-[8px] tracking-[0.18em] text-white/65 uppercase">
+            Admit
+          </span>
+        </div>
 
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="truncate font-heading text-base font-semibold">
+        <div className="flex min-w-0 flex-1 flex-col gap-3 p-4">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div className="min-w-0">
+              <p className="data-label">Booking / {booking.id.slice(-6).toUpperCase()}</p>
+              <h3 className="mt-1 truncate font-display text-xl leading-none">
                 {event?.name ?? 'Event no longer available'}
               </h3>
-              <Badge
-                variant="outline"
-                className={cn(
-                  'h-5 border-white/10 text-[10px] font-semibold tracking-wider uppercase',
-                  confirmed
-                    ? 'bg-emerald-400/10 text-emerald-300'
-                    : 'bg-white/[0.04] text-muted-foreground',
-                )}
-              >
-                {booking.status}
-              </Badge>
             </div>
-
-            <div className="mt-1.5 space-y-1 text-xs text-muted-foreground">
-              {event && (
-                <>
-                  <p className="flex items-center gap-1.5">
-                    <MapPin className="size-3.5 shrink-0 text-primary/80" />
-                    <span className="truncate">{event.venue}</span>
-                  </p>
-                  <p className="flex items-center gap-1.5">
-                    <CalendarDays className="size-3.5 shrink-0 text-primary/80" />
-                    {formatShortDateTime(event.startsAt)}
-                  </p>
-                </>
+            <span
+              className={cn(
+                'rotate-[-2deg] border px-2 py-1 font-mono text-[9px] font-semibold tracking-[0.18em] uppercase',
+                confirmed
+                  ? 'border-emerald-300/40 text-emerald-300'
+                  : 'border-white/20 text-muted-foreground',
               )}
-              <p className="text-[11px] text-muted-foreground/70">
-                Booked {formatShortDateTime(booking.bookedAt)}
-              </p>
-            </div>
+            >
+              {booking.status}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
+            {event && (
+              <>
+                <span className="flex items-center gap-1.5">
+                  <MapPin className="size-3.5 shrink-0 text-primary/80" />
+                  <span className="max-w-52 truncate">{event.venue}</span>
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <CalendarDays className="size-3.5 shrink-0 text-primary/80" />
+                  {formatShortDateTime(event.startsAt)}
+                </span>
+              </>
+            )}
+            <span className="text-muted-foreground/60">
+              Booked {formatShortDateTime(booking.bookedAt)}
+            </span>
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-5 border-t border-white/8 pt-4 sm:w-56 sm:border-t-0 sm:pt-0">
-          <div>
-            <p className="text-[10px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
-              {booking.tickets} {booking.tickets === 1 ? 'ticket' : 'tickets'}
+        <div className="relative flex items-center justify-between gap-4 border-t border-dashed border-white/20 p-4 sm:w-48 sm:flex-col sm:items-end sm:justify-center sm:border-t-0 sm:border-l">
+          <span className="absolute -top-2.5 -left-2.5 size-5 rounded-full bg-background sm:top-1/2 sm:-left-2.5 sm:-translate-y-1/2" />
+          <div className="text-left sm:text-right">
+            <p className="data-label">
+              Total / {booking.tickets} {booking.tickets === 1 ? 'ticket' : 'tickets'}
             </p>
-            <p className="mt-0.5 text-lg font-semibold tracking-tight">
+            <p className="mt-1 font-display text-2xl leading-none">
               {formatPrice(booking.totalPrice)}
             </p>
           </div>
@@ -89,7 +91,7 @@ export function BookingCard({ booking, cancelling, onCancel }: BookingCardProps)
             <Button
               variant="outline"
               size="sm"
-              className="rounded-xl border-destructive/20 bg-destructive/5 text-destructive hover:bg-destructive/10 hover:text-destructive"
+              className="h-8 border-destructive/30 font-mono text-[9px] tracking-[0.12em] text-destructive uppercase hover:bg-destructive/10 hover:text-destructive"
               disabled={cancelling}
               onClick={() => onCancel(booking)}
             >
@@ -97,7 +99,7 @@ export function BookingCard({ booking, cancelling, onCancel }: BookingCardProps)
               {cancelling ? 'Cancelling…' : 'Cancel'}
             </Button>
           ) : (
-            <span className="text-right text-xs text-muted-foreground">
+            <span className="text-right font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase">
               {booking.status === 'cancelled'
                 ? 'Cancelled'
                 : event && !isUpcoming(event.startsAt)
@@ -107,6 +109,6 @@ export function BookingCard({ booking, cancelling, onCancel }: BookingCardProps)
           )}
         </div>
       </div>
-    </Card>
+    </div>
   );
 }

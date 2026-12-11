@@ -19,7 +19,7 @@ export function ErrorState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-3xl border border-destructive/20 bg-destructive/5 px-6 py-12 text-center',
+        'flex flex-col items-center justify-center border border-destructive/30 bg-destructive/[0.04] px-6 py-12 text-center',
         className,
       )}
     >
@@ -27,7 +27,7 @@ export function ErrorState({
       <h3 className="font-heading text-lg font-semibold text-foreground">{title}</h3>
       <p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">{message}</p>
       {onRetry && (
-        <Button variant="outline" className="mt-6 h-10 rounded-xl" onClick={onRetry}>
+        <Button variant="outline" className="mt-6 h-10" onClick={onRetry}>
           <RotateCcw className="size-4" />
           Try again
         </Button>

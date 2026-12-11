@@ -166,7 +166,7 @@ export function EventFormDialog({ mode, event, open, onOpenChange }: EventFormDi
               <Input
                 id="event-code"
                 placeholder="SP-2048"
-                className="h-10 rounded-xl border-white/10 bg-white/[0.035] font-mono uppercase"
+                className="h-10 border-white/15 bg-black/25 font-mono uppercase"
                 aria-invalid={Boolean(form.formState.errors.eventCode)}
                 {...form.register('eventCode')}
               />
@@ -185,7 +185,7 @@ export function EventFormDialog({ mode, event, open, onOpenChange }: EventFormDi
                   >
                     <SelectTrigger
                       id="event-category"
-                      className="h-10 w-full rounded-xl border-white/10 bg-white/[0.035]"
+                      className="h-10 w-full border-white/15 bg-black/25"
                     >
                       <SelectValue />
                     </SelectTrigger>
@@ -214,7 +214,7 @@ export function EventFormDialog({ mode, event, open, onOpenChange }: EventFormDi
             <Input
               id="event-name"
               placeholder="Midnight Frequencies"
-              className="h-10 rounded-xl border-white/10 bg-white/[0.035]"
+              className="h-10 border-white/15 bg-black/25"
               aria-invalid={Boolean(form.formState.errors.name)}
               {...form.register('name')}
             />
@@ -228,7 +228,7 @@ export function EventFormDialog({ mode, event, open, onOpenChange }: EventFormDi
               <Input
                 id="event-venue"
                 placeholder="The Dome, Mumbai"
-                className="h-10 rounded-xl border-white/10 bg-white/[0.035] pl-9"
+                className="h-10 border-white/15 bg-black/25 pl-9"
                 aria-invalid={Boolean(form.formState.errors.venue)}
                 {...form.register('venue')}
               />
@@ -243,7 +243,7 @@ export function EventFormDialog({ mode, event, open, onOpenChange }: EventFormDi
               <Input
                 id="event-starts-at"
                 type="datetime-local"
-                className="h-10 rounded-xl border-white/10 bg-white/[0.035] pl-9"
+                className="h-10 border-white/15 bg-black/25 pl-9"
                 aria-invalid={Boolean(form.formState.errors.startsAt)}
                 {...form.register('startsAt')}
               />
@@ -262,7 +262,7 @@ export function EventFormDialog({ mode, event, open, onOpenChange }: EventFormDi
                   min={0}
                   step="0.01"
                   placeholder="1500"
-                  className="h-10 rounded-xl border-white/10 bg-white/[0.035] pl-9"
+                  className="h-10 border-white/15 bg-black/25 pl-9"
                   aria-invalid={Boolean(form.formState.errors.ticketPrice)}
                   {...form.register('ticketPrice')}
                 />
@@ -280,7 +280,7 @@ export function EventFormDialog({ mode, event, open, onOpenChange }: EventFormDi
                   min={0}
                   step={1}
                   placeholder="120"
-                  className="h-10 rounded-xl border-white/10 bg-white/[0.035] pl-9"
+                  className="h-10 border-white/15 bg-black/25 pl-9"
                   aria-invalid={Boolean(form.formState.errors.seatsAvailable)}
                   {...form.register('seatsAvailable')}
                 />
@@ -291,13 +291,13 @@ export function EventFormDialog({ mode, event, open, onOpenChange }: EventFormDi
 
           <DialogFooter className="pt-2">
             <DialogClose asChild>
-              <Button type="button" variant="outline" className="h-10 rounded-xl">
+              <Button type="button" variant="outline" className="h-10 rounded-none">
                 Cancel
               </Button>
             </DialogClose>
             <Button
               type="submit"
-              className="h-10 rounded-xl font-semibold"
+              className="h-10 font-mono text-[10px] tracking-[0.14em] uppercase"
               disabled={mutation.isPending}
             >
               {mutation.isPending && <Loader2 className="size-4 animate-spin" />}

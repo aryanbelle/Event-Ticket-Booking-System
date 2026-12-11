@@ -89,7 +89,7 @@ export function AddSeatsDialog({ event, open, onOpenChange }: AddSeatsDialogProp
         >
           <FormAlert message={form.formState.errors.root?.message} />
 
-          <div className="flex items-center justify-between rounded-xl border border-white/8 bg-white/[0.03] p-4">
+          <div className="flex items-center justify-between rounded-none border border-white/8 bg-white/[0.03] p-4">
             <div className="flex items-center gap-3">
               <Armchair className="size-5 shrink-0 text-primary" strokeWidth={1.4} />
               <div>
@@ -115,7 +115,7 @@ export function AddSeatsDialog({ event, open, onOpenChange }: AddSeatsDialogProp
               type="number"
               min={1}
               step={1}
-              className="h-11 rounded-xl border-white/10 bg-white/[0.035]"
+              className="h-11 border-white/15 bg-black/25"
               aria-invalid={Boolean(form.formState.errors.seats)}
               {...form.register('seats')}
             />
@@ -126,13 +126,13 @@ export function AddSeatsDialog({ event, open, onOpenChange }: AddSeatsDialogProp
 
           <DialogFooter>
             <DialogClose asChild>
-              <Button type="button" variant="outline" className="h-10 rounded-xl">
+              <Button type="button" variant="outline" className="h-10 rounded-none">
                 Cancel
               </Button>
             </DialogClose>
             <Button
               type="submit"
-              className="h-10 rounded-xl font-semibold"
+              className="h-10 font-mono text-[10px] tracking-[0.14em] uppercase"
               disabled={mutation.isPending}
             >
               {mutation.isPending ? (

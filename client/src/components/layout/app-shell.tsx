@@ -33,10 +33,10 @@ const baseNavItems = [
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
-    'inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors',
+    'inline-flex h-9 items-center gap-2 border-b-2 px-1 font-mono text-[10px] font-semibold tracking-[0.14em] uppercase transition-colors',
     isActive
-      ? 'bg-white/10 text-foreground'
-      : 'text-muted-foreground hover:bg-white/5 hover:text-foreground',
+      ? 'border-primary text-foreground'
+      : 'border-transparent text-muted-foreground hover:border-white/20 hover:text-foreground',
   );
 
 export function AppShell() {
@@ -58,12 +58,9 @@ export function AppShell() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-40 border-b border-white/8 bg-background/70 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/12 bg-background">
         <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <Link
-            to="/events"
-            className="rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
+          <Link to="/events" className="outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <Logo />
           </Link>
 
@@ -81,11 +78,11 @@ export function AppShell() {
               <DropdownMenuTrigger asChild>
                 <button
                   type="button"
-                  className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] p-1 pr-3 transition-colors hover:bg-white/[0.07]"
+                  className="flex items-center gap-2 border border-white/15 bg-transparent p-1 pr-3 transition-colors hover:border-white/30 hover:bg-white/[0.04]"
                   aria-label="Open profile menu"
                 >
-                  <Avatar size="sm" className="size-7">
-                    <AvatarFallback className="bg-gradient-to-br from-fuchsia-500 to-violet-600 text-[10px] font-bold text-white">
+                  <Avatar size="sm" className="size-7 rounded-none">
+                    <AvatarFallback className="rounded-none bg-paper text-[10px] font-bold text-ink">
                       {getInitials(user?.name ?? 'Stage Pass')}
                     </AvatarFallback>
                   </Avatar>
@@ -94,10 +91,7 @@ export function AppShell() {
                   </span>
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="end"
-                className="w-60 border-white/10 bg-popover/95 backdrop-blur-xl"
-              >
+              <DropdownMenuContent align="end" className="w-60 border-white/20 bg-popover">
                 <DropdownMenuLabel>
                   <span className="block truncate text-sm font-semibold text-foreground">
                     {user?.name}
@@ -137,7 +131,7 @@ export function AppShell() {
                   <Menu className="size-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent className="border-white/10 bg-background/95 backdrop-blur-xl">
+              <SheetContent className="border-white/20 bg-background">
                 <SheetHeader>
                   <SheetTitle className="text-left">
                     <Logo />
@@ -151,10 +145,10 @@ export function AppShell() {
                       onClick={() => setMobileOpen(false)}
                       className={({ isActive }) =>
                         cn(
-                          'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
+                          'flex items-center gap-3 border-l-2 px-3 py-2.5 font-mono text-[10px] font-semibold tracking-[0.12em] uppercase transition-colors',
                           isActive
-                            ? 'bg-white/10 text-foreground'
-                            : 'text-muted-foreground hover:bg-white/5 hover:text-foreground',
+                            ? 'border-primary bg-white/[0.04] text-foreground'
+                            : 'border-transparent text-muted-foreground hover:border-white/20 hover:text-foreground',
                         )
                       }
                     >
@@ -165,9 +159,9 @@ export function AppShell() {
                 </div>
                 <Separator className="mx-4" />
                 <div className="mt-auto space-y-3 p-4">
-                  <div className="flex items-center gap-3 rounded-xl border border-white/8 bg-white/[0.03] p-3">
-                    <Avatar size="sm">
-                      <AvatarFallback className="bg-gradient-to-br from-fuchsia-500 to-violet-600 text-[10px] font-bold text-white">
+                  <div className="flex items-center gap-3 border border-white/15 bg-white/[0.03] p-3">
+                    <Avatar size="sm" className="rounded-none">
+                      <AvatarFallback className="rounded-none bg-paper text-[10px] font-bold text-ink">
                         {getInitials(user?.name ?? 'Stage Pass')}
                       </AvatarFallback>
                     </Avatar>
@@ -178,7 +172,7 @@ export function AppShell() {
                   </div>
                   <Button
                     variant="outline"
-                    className="h-11 w-full rounded-xl"
+                    className="h-11 w-full"
                     onClick={() => {
                       setMobileOpen(false);
                       handleLogout();
@@ -198,7 +192,7 @@ export function AppShell() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-white/8">
+      <footer className="border-t border-white/12">
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-muted-foreground sm:flex-row sm:px-6 lg:px-8">
           <div className="flex items-center gap-2">
             <Logo compact className="scale-90" />

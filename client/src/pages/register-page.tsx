@@ -92,7 +92,7 @@ export function RegisterPage() {
               id="register-name"
               autoComplete="name"
               placeholder="Aryan Belle"
-              className="h-11 rounded-xl border-white/10 bg-white/[0.035] pl-10"
+              className="h-11 rounded-none border-white/15 bg-black/25 pl-10"
               aria-invalid={Boolean(form.formState.errors.name)}
               {...form.register('name')}
             />
@@ -109,7 +109,7 @@ export function RegisterPage() {
               type="email"
               autoComplete="email"
               placeholder="you@example.com"
-              className="h-11 rounded-xl border-white/10 bg-white/[0.035] pl-10"
+              className="h-11 rounded-none border-white/15 bg-black/25 pl-10"
               aria-invalid={Boolean(form.formState.errors.email)}
               {...form.register('email')}
             />
@@ -127,14 +127,14 @@ export function RegisterPage() {
                 type={showPassword ? 'text' : 'password'}
                 autoComplete="new-password"
                 placeholder="Min. 8 characters"
-                className="h-11 rounded-xl border-white/10 bg-white/[0.035] pr-11 pl-10"
+                className="h-11 rounded-none border-white/15 bg-black/25 pr-11 pl-10"
                 aria-invalid={Boolean(form.formState.errors.password)}
                 {...form.register('password')}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((current) => !current)}
-                className="absolute top-1/2 right-3 grid size-7 -translate-y-1/2 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-white/8 hover:text-foreground"
+                className="absolute top-1/2 right-3 grid size-7 -translate-y-1/2 place-items-center rounded-none text-muted-foreground transition-colors hover:bg-white/8 hover:text-foreground"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
@@ -152,7 +152,7 @@ export function RegisterPage() {
                 type={showPassword ? 'text' : 'password'}
                 autoComplete="new-password"
                 placeholder="Repeat password"
-                className="h-11 rounded-xl border-white/10 bg-white/[0.035] pl-10"
+                className="h-11 rounded-none border-white/15 bg-black/25 pl-10"
                 aria-invalid={Boolean(form.formState.errors.confirmPassword)}
                 {...form.register('confirmPassword')}
               />
@@ -163,7 +163,7 @@ export function RegisterPage() {
 
         <Button
           type="submit"
-          className="h-11 w-full rounded-xl text-sm font-semibold shadow-lg shadow-violet-500/15"
+          className="h-11 w-full font-mono text-[10px] tracking-[0.14em] uppercase"
           disabled={mutation.isPending}
         >
           {mutation.isPending ? (

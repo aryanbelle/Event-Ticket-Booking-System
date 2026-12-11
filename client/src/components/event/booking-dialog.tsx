@@ -59,12 +59,10 @@ export function BookingDialog({ event, open, onOpenChange }: BookingDialogProps)
         <div className="space-y-5 p-5">
           <div className="flex items-start justify-between gap-4">
             <DialogHeader className="gap-2">
-              <p className="text-[10px] font-semibold tracking-[0.2em] text-primary uppercase">
-                Reserve your spot
+              <p className="font-mono text-[9px] font-semibold tracking-[0.2em] text-primary uppercase">
+                Box office / Reserve your spot
               </p>
-              <DialogTitle className="font-heading text-xl leading-tight font-semibold">
-                {event.name}
-              </DialogTitle>
+              <DialogTitle className="font-display text-2xl leading-none">{event.name}</DialogTitle>
               <DialogDescription className="space-y-1">
                 <span className="flex items-center gap-1.5">
                   <MapPin className="size-3.5 text-primary/80" />
@@ -88,12 +86,12 @@ export function BookingDialog({ event, open, onOpenChange }: BookingDialogProps)
 
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-sm font-semibold text-foreground">How many seats?</p>
+              <p className="data-label text-foreground">How many seats?</p>
               <p className="mt-1 text-xs text-muted-foreground">
-                Up to {maxTickets} per booking • {event.seatsAvailable} available
+                Up to {maxTickets} per booking / {event.seatsAvailable} available
               </p>
             </div>
-            <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-1">
+            <div className="flex items-center gap-2 border border-white/15 bg-white/[0.03] p-1">
               <Button
                 variant="ghost"
                 size="icon-sm"
@@ -116,7 +114,7 @@ export function BookingDialog({ event, open, onOpenChange }: BookingDialogProps)
             </div>
           </div>
 
-          <div className="space-y-2 rounded-2xl border border-white/8 bg-white/[0.03] p-4 text-sm">
+          <div className="space-y-2 border border-dashed border-white/20 bg-white/[0.02] p-4 text-sm">
             <div className="flex items-center justify-between text-muted-foreground">
               <span>
                 {formatPrice(event.ticketPrice)} × {tickets} ticket{tickets > 1 ? 's' : ''}
@@ -129,15 +127,15 @@ export function BookingDialog({ event, open, onOpenChange }: BookingDialogProps)
             </div>
             <Separator className="my-2" />
             <div className="flex items-center justify-between">
-              <span className="font-semibold text-foreground">Total</span>
-              <span className="text-xl font-semibold tracking-tight text-foreground">
+              <span className="data-label text-foreground">Total</span>
+              <span className="font-display text-2xl leading-none text-foreground">
                 {formatPrice(total)}
               </span>
             </div>
           </div>
 
           <Button
-            className="h-11 w-full rounded-xl font-semibold shadow-lg shadow-violet-500/15"
+            className="h-11 w-full font-mono text-[10px] tracking-[0.14em] uppercase"
             disabled={mutation.isPending || event.seatsAvailable < 1}
             onClick={() => mutation.mutate(tickets)}
           >
@@ -150,8 +148,8 @@ export function BookingDialog({ event, open, onOpenChange }: BookingDialogProps)
               ? 'Securing your seats…'
               : `Confirm ${tickets} ticket${tickets > 1 ? 's' : ''}`}
           </Button>
-          <p className="text-center text-[11px] text-muted-foreground">
-            You can cancel any time before the event starts.
+          <p className="text-center font-mono text-[9px] tracking-[0.1em] text-muted-foreground uppercase">
+            Cancel any time before doors open
           </p>
         </div>
       </DialogContent>

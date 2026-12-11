@@ -72,7 +72,7 @@ function EventActions({ event, onEdit, onAddSeats, onDelete }: EventActionsProps
           <MoreHorizontal className="size-4" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="border-white/10 bg-popover/95">
+      <DropdownMenuContent align="end" className="border-white/20 bg-popover">
         <DropdownMenuItem onSelect={() => onEdit(event)}>
           <Pencil className="size-4" />
           Edit event
@@ -148,11 +148,11 @@ export function ManageEventsPage() {
       <BlurFade>
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.22em] text-primary uppercase">
-              <Ticket className="size-3.5" />
-              Admin
+            <div className="inline-flex items-center gap-2 border border-primary/40 bg-primary/10 px-3 py-1.5 font-mono text-[9px] font-semibold tracking-[0.18em] text-foreground uppercase">
+              <Ticket className="size-3.5 text-primary" />
+              Admin / Control room
             </div>
-            <h1 className="mt-2 font-display text-2xl leading-none tracking-tight sm:text-4xl">
+            <h1 className="mt-4 font-display text-3xl leading-[0.9] tracking-tight sm:text-5xl">
               Manage <span className="text-primary italic">events.</span>
             </h1>
             <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
@@ -161,7 +161,7 @@ export function ManageEventsPage() {
             </p>
           </div>
           <Button
-            className="h-11 rounded-xl px-5 font-semibold"
+            className="h-11 px-5 font-mono text-[10px] tracking-[0.14em] uppercase"
             onClick={() => setFormTarget({ mode: 'create', event: null })}
           >
             <Plus className="size-4" />
@@ -173,23 +173,23 @@ export function ManageEventsPage() {
       <BlurFade delay={0.05}>
         <div className="grid gap-3 sm:grid-cols-3">
           {stats.map((stat) => (
-            <Card
+            <div
               key={stat.label}
-              className="gap-0 rounded-2xl border border-white/8 bg-white/[0.025] py-0 ring-0"
+              className="relative overflow-hidden border border-white/12 bg-[#0f0a17] p-4"
             >
-              <CardContent className="relative overflow-hidden p-4">
-                <stat.icon
-                  className="pointer-events-none absolute -right-3 -bottom-4 size-20 text-primary/[0.07]"
-                  strokeWidth={1.2}
-                />
-                <div className="relative">
-                  <p className="text-[10px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
-                    {stat.label}
-                  </p>
-                  <p className="mt-1 text-lg font-semibold tracking-tight">{stat.value}</p>
-                </div>
-              </CardContent>
-            </Card>
+              <stat.icon
+                className="pointer-events-none absolute -right-3 -bottom-4 size-20 text-primary/[0.07]"
+                strokeWidth={1.2}
+              />
+              <div className="relative">
+                <p className="font-mono text-[9px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+                  {stat.label}
+                </p>
+                <p className="mt-2 font-display text-3xl leading-none tracking-tight">
+                  {stat.value}
+                </p>
+              </div>
+            </div>
           ))}
         </div>
       </BlurFade>
@@ -202,10 +202,10 @@ export function ManageEventsPage() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search by name, venue, or code…"
-              className="h-10 rounded-xl border-white/10 bg-white/[0.035] pl-10"
+              className="h-10 border-white/15 bg-black/25 pl-10"
             />
           </div>
-          <p className="text-xs text-muted-foreground">
+          <p className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
             {filteredEvents.length} {filteredEvents.length === 1 ? 'event' : 'events'}
             {term ? ' matching' : ''}
           </p>
@@ -213,11 +213,11 @@ export function ManageEventsPage() {
       </BlurFade>
 
       {eventsQuery.isPending ? (
-        <Card className="gap-0 rounded-2xl border border-white/8 bg-card/50 py-0 ring-0">
+        <Card className="gap-0 border border-white/12 bg-[#0f0a17] py-0 ring-0">
           <CardContent className="space-y-3 p-4">
             {Array.from({ length: 5 }).map((_, index) => (
               <div key={index} className="flex items-center gap-4">
-                <Skeleton className="size-11 rounded-xl bg-white/[0.06]" />
+                <Skeleton className="size-11 bg-white/[0.06]" />
                 <div className="flex-1 space-y-2">
                   <Skeleton className="h-4 w-1/3 bg-white/[0.06]" />
                   <Skeleton className="h-3 w-1/2 bg-white/[0.05]" />
@@ -238,10 +238,7 @@ export function ManageEventsPage() {
           title="No events on the calendar"
           description="Create your first event and give people something to look forward to."
           action={
-            <Button
-              className="h-10 rounded-xl"
-              onClick={() => setFormTarget({ mode: 'create', event: null })}
-            >
+            <Button className="h-10" onClick={() => setFormTarget({ mode: 'create', event: null })}>
               <Plus className="size-4" />
               Create event
             </Button>
@@ -253,23 +250,33 @@ export function ManageEventsPage() {
           title="No events match your search"
           description="Try a different name, venue, or event code."
           action={
-            <Button variant="outline" className="h-10 rounded-xl" onClick={() => setSearch('')}>
+            <Button variant="outline" className="h-10" onClick={() => setSearch('')}>
               Clear search
             </Button>
           }
         />
       ) : (
         <>
-          <Card className="hidden gap-0 overflow-hidden rounded-2xl border border-white/8 bg-card/45 py-0 ring-0 lg:block">
+          <Card className="hidden gap-0 overflow-hidden border border-white/12 bg-[#0f0a17] py-0 ring-0 lg:block">
             <Table>
               <TableHeader>
-                <TableRow className="border-white/8 hover:bg-transparent">
-                  <TableHead className="pl-4 text-xs text-muted-foreground">Event</TableHead>
-                  <TableHead className="text-xs text-muted-foreground">Category</TableHead>
-                  <TableHead className="text-xs text-muted-foreground">Starts</TableHead>
-                  <TableHead className="text-xs text-muted-foreground">Price</TableHead>
-                  <TableHead className="text-xs text-muted-foreground">Seats</TableHead>
-                  <TableHead className="pr-4 text-right text-xs text-muted-foreground">
+                <TableRow className="border-white/12 bg-white/[0.02] hover:bg-white/[0.02]">
+                  <TableHead className="pl-4 font-mono text-[9px] tracking-[0.14em] text-muted-foreground uppercase">
+                    Event
+                  </TableHead>
+                  <TableHead className="font-mono text-[9px] tracking-[0.14em] text-muted-foreground uppercase">
+                    Category
+                  </TableHead>
+                  <TableHead className="font-mono text-[9px] tracking-[0.14em] text-muted-foreground uppercase">
+                    Starts
+                  </TableHead>
+                  <TableHead className="font-mono text-[9px] tracking-[0.14em] text-muted-foreground uppercase">
+                    Price
+                  </TableHead>
+                  <TableHead className="font-mono text-[9px] tracking-[0.14em] text-muted-foreground uppercase">
+                    Seats
+                  </TableHead>
+                  <TableHead className="pr-4 text-right font-mono text-[9px] tracking-[0.14em] text-muted-foreground uppercase">
                     Actions
                   </TableHead>
                 </TableRow>
@@ -280,7 +287,7 @@ export function ManageEventsPage() {
                   const Icon = meta.icon;
 
                   return (
-                    <TableRow key={event.id} className="border-white/6 hover:bg-white/[0.03]">
+                    <TableRow key={event.id} className="border-white/8 hover:bg-white/[0.03]">
                       <TableCell className="py-3 pl-4">
                         <div className="flex items-center gap-3">
                           <div
@@ -321,12 +328,12 @@ export function ManageEventsPage() {
                       <TableCell>
                         <span
                           className={cn(
-                            'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium',
+                            'inline-flex items-center gap-1 border px-2 py-0.5 font-mono text-[10px] font-medium',
                             event.seatsAvailable === 0
-                              ? 'bg-destructive/10 text-destructive'
+                              ? 'border-destructive/30 text-destructive'
                               : event.seatsAvailable <= 10
-                                ? 'bg-amber-400/10 text-amber-200'
-                                : 'bg-emerald-400/10 text-emerald-300',
+                                ? 'border-amber-300/30 text-amber-200'
+                                : 'border-emerald-300/30 text-emerald-300',
                           )}
                         >
                           <Users className="size-3" />
@@ -356,7 +363,7 @@ export function ManageEventsPage() {
               return (
                 <Card
                   key={event.id}
-                  className="gap-0 rounded-2xl border border-white/8 bg-card/55 py-0 ring-0"
+                  className="gap-0 border border-white/12 bg-[#0f0a17] py-0 ring-0"
                 >
                   <CardContent className="space-y-4 p-4">
                     <div className="flex items-start justify-between gap-3">
@@ -383,24 +390,24 @@ export function ManageEventsPage() {
                         onDelete={setDeleteTarget}
                       />
                     </div>
-                    <div className="grid grid-cols-3 gap-2 rounded-xl border border-white/8 bg-white/[0.025] p-3 text-xs">
+                    <div className="grid grid-cols-3 gap-2 border border-dashed border-white/20 bg-white/[0.02] p-3 text-xs">
                       <div>
-                        <p className="text-[9px] tracking-wider text-muted-foreground uppercase">
+                        <p className="font-mono text-[8px] tracking-[0.12em] text-muted-foreground uppercase">
                           Starts
                         </p>
-                        <p className="mt-0.5">{formatEventDate(event.startsAt)}</p>
+                        <p className="mt-1">{formatEventDate(event.startsAt)}</p>
                       </div>
                       <div>
-                        <p className="text-[9px] tracking-wider text-muted-foreground uppercase">
+                        <p className="font-mono text-[8px] tracking-[0.12em] text-muted-foreground uppercase">
                           Price
                         </p>
-                        <p className="mt-0.5">{formatPrice(event.ticketPrice)}</p>
+                        <p className="mt-1">{formatPrice(event.ticketPrice)}</p>
                       </div>
                       <div>
-                        <p className="text-[9px] tracking-wider text-muted-foreground uppercase">
+                        <p className="font-mono text-[8px] tracking-[0.12em] text-muted-foreground uppercase">
                           Seats
                         </p>
-                        <p className="mt-0.5">{event.seatsAvailable}</p>
+                        <p className="mt-1">{event.seatsAvailable}</p>
                       </div>
                     </div>
                   </CardContent>

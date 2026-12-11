@@ -15,7 +15,7 @@ export function EmptyState({ icon: Icon, title, description, action, className }
   return (
     <div
       className={cn(
-        'relative overflow-hidden rounded-3xl border border-dashed border-white/12 bg-white/[0.025] px-6 py-12 text-center',
+        'ticket-cut relative overflow-hidden border border-dashed border-white/15 bg-white/[0.02] px-6 py-12 text-center',
         className,
       )}
     >

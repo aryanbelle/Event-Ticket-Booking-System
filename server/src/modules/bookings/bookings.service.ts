@@ -18,6 +18,11 @@ export interface BookingResponse {
   cancelledAt: string | null;
 }
 
+export interface BookingStats {
+  confirmedBookings: number;
+  ticketsSold: number;
+}
+
 const EVENT_NOT_FOUND_MESSAGE = 'Event not found';
 const EVENT_ALREADY_STARTED_MESSAGE = 'This event has already started';
 const NOT_ENOUGH_SEATS_MESSAGE = 'Not enough seats available';
@@ -169,6 +174,28 @@ export const listMyBookings = async (userId: string): Promise<BookingResponse[]>
   return bookings.map((booking) =>
     toBookingResponse(booking, eventsById.get(String(booking.event)) ?? null),
   );
+};
+
+export const getBookingStats = async (): Promise<BookingStats> => {
+  const [stats] = await Booking.aggregate<BookingStats>([
+    {
+      $group: {
+        _id: null,
+        confirmedBookings: {
+          $sum: { $cond: [{ $eq: ['$status', 'confirmed'] }, 1, 0] },
+        },
+        ticketsSold: {
+          $sum: { $cond: [{ $eq: ['$status', 'confirmed'] }, '$tickets', 0] },
+        },
+      },
+    },
+    { $project: { _id: 0, confirmedBookings: 1, ticketsSold: 1 } },
+  ]).exec();
+
+  return {
+    confirmedBookings: stats?.confirmedBookings ?? 0,
+    ticketsSold: stats?.ticketsSold ?? 0,
+  };
 };
 
 export const cancelBooking = async (

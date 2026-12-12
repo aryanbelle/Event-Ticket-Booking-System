@@ -1,7 +1,13 @@
 import type { Request, RequestHandler } from 'express';
 import { AppError } from '../../utils/AppError';
 import type { AddSeatsInput, BookTicketsInput } from './bookings.schemas';
-import { addSeats, bookTickets, cancelBooking, listMyBookings } from './bookings.service';
+import {
+  addSeats,
+  bookTickets,
+  cancelBooking,
+  getBookingStats,
+  listMyBookings,
+} from './bookings.service';
 
 const getUserId = (req: Request): string => {
   if (!req.user) {
@@ -27,6 +33,11 @@ export const addSeatsToEvent: RequestHandler<{ id: string }, unknown, AddSeatsIn
 export const listMine: RequestHandler = async (req, res) => {
   const bookings = await listMyBookings(getUserId(req));
   res.status(200).json({ bookings });
+};
+
+export const stats: RequestHandler = async (_req, res) => {
+  const bookingStats = await getBookingStats();
+  res.status(200).json({ stats: bookingStats });
 };
 
 export const cancel: RequestHandler<{ id: string }> = async (req, res) => {

@@ -22,6 +22,7 @@ Complete. Authentication, event discovery and search, bookings, cancellation, ad
 - Create, edit, and delete events.
 - Release additional seats for an event.
 - Search the admin event table by name, venue, or event code.
+- Track seats available, tickets sold, and sold-out events at a glance.
 - Unique event codes and validation are enforced by the API.
 
 ## Stack
@@ -117,6 +118,7 @@ All event and booking routes require a bearer token. Admin routes are marked bel
 | POST   | `/api/events/:id/book`      | Book seats for an event                                |
 | POST   | `/api/events/:id/add-seats` | Release more seats (admin)                             |
 | GET    | `/api/bookings/me`          | List the signed-in user's bookings                     |
+| GET    | `/api/bookings/stats`       | Booking totals for the admin dashboard (admin)         |
 | POST   | `/api/bookings/:id/cancel`  | Cancel an eligible booking                             |
 
 ## Scripts

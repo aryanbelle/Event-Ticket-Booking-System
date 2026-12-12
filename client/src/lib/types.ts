@@ -36,6 +36,11 @@ export interface BookingItem {
   cancelledAt: string | null;
 }
 
+export interface BookingStats {
+  confirmedBookings: number;
+  ticketsSold: number;
+}
+
 export interface SearchFilters {
   name?: string;
   venue?: string;

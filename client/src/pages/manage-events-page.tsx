@@ -12,6 +12,7 @@ import {
   Ticket,
   Trash2,
   Users,
+  XCircle,
 } from '@/components/brand/icons';
 import { toast } from 'sonner';
 import { AddSeatsDialog } from '@/components/admin/add-seats-dialog';
@@ -50,7 +51,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { BlurFade } from '@/components/ui/blur-fade';
-import { deleteEvent, getErrorMessage, getEvents } from '@/lib/api';
+import { deleteEvent, getBookingStats, getErrorMessage, getEvents } from '@/lib/api';
 import { categoryMeta } from '@/lib/categories';
 import { formatEventDate, formatEventTime, formatPrice } from '@/lib/format';
 import type { EventItem } from '@/lib/types';
@@ -108,6 +109,13 @@ export function ManageEventsPage() {
     staleTime: 30_000,
   });
 
+  const statsQuery = useQuery({
+    queryKey: ['bookings', 'stats'],
+    queryFn: getBookingStats,
+    staleTime: 30_000,
+    enabled: user?.role === 'admin',
+  });
+
   const events = eventsQuery.data ?? [];
   const term = search.trim().toLowerCase();
   const filteredEvents = term
@@ -140,7 +148,12 @@ export function ManageEventsPage() {
   const stats = [
     { label: 'Upcoming events', value: String(events.length), icon: CalendarDays },
     { label: 'Seats available', value: String(totalSeats), icon: Users },
-    { label: 'Sold out', value: String(soldOutCount), icon: Ticket },
+    {
+      label: 'Tickets sold',
+      value: statsQuery.data ? String(statsQuery.data.ticketsSold) : '—',
+      icon: Ticket,
+    },
+    { label: 'Sold-out events', value: String(soldOutCount), icon: XCircle },
   ];
 
   return (
@@ -171,7 +184,7 @@ export function ManageEventsPage() {
       </BlurFade>
 
       <BlurFade delay={0.05}>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {stats.map((stat) => (
             <div
               key={stat.label}

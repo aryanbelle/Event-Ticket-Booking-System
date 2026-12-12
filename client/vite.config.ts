@@ -19,4 +19,35 @@ export default defineConfig({
       },
     },
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) {
+            return;
+          }
+
+          if (
+            id.includes('node_modules/react/') ||
+            id.includes('node_modules/react-dom/') ||
+            id.includes('node_modules/react-router')
+          ) {
+            return 'react-vendor';
+          }
+
+          if (id.includes('node_modules/motion/') || id.includes('node_modules/framer-motion/')) {
+            return 'motion-vendor';
+          }
+
+          if (id.includes('node_modules/radix-ui/') || id.includes('node_modules/@radix-ui/')) {
+            return 'radix-vendor';
+          }
+
+          if (id.includes('node_modules/@tanstack/')) {
+            return 'query-vendor';
+          }
+        },
+      },
+    },
+  },
 });

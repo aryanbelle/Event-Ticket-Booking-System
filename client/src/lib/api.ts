@@ -3,6 +3,7 @@ import type {
   ApiErrorDetail,
   AuthResult,
   BookingItem,
+  BookingStats,
   EventItem,
   EventPayload,
   SearchFilters,
@@ -149,6 +150,11 @@ export const bookTickets = async (eventId: string, tickets: number): Promise<Boo
 export const getMyBookings = async (): Promise<BookingItem[]> => {
   const result = await request<{ bookings: BookingItem[] }>('/bookings/me');
   return result.bookings;
+};
+
+export const getBookingStats = async (): Promise<BookingStats> => {
+  const result = await request<{ stats: BookingStats }>('/bookings/stats');
+  return result.stats;
 };
 
 export const cancelBooking = async (bookingId: string): Promise<BookingItem> => {

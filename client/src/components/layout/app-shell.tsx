@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   CalendarDays,
@@ -189,7 +189,17 @@ export function AppShell() {
       </header>
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-8 pb-20 sm:px-6 lg:px-8">
-        <Outlet />
+        <Suspense
+          fallback={
+            <div className="flex min-h-[50vh] items-center justify-center border border-white/12 bg-[#0f0a17]">
+              <p className="font-mono text-[9px] font-semibold tracking-[0.18em] text-primary uppercase">
+                Setting the stage…
+              </p>
+            </div>
+          }
+        >
+          <Outlet />
+        </Suspense>
       </main>
 
       <footer className="border-t border-white/12">

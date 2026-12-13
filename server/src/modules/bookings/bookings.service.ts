@@ -1,12 +1,12 @@
 import { Types, isValidObjectId } from 'mongoose';
-import { Booking } from '../../models/Booking';
-import type { BookingDocument, BookingStatus } from '../../models/Booking';
-import { Event } from '../../models/Event';
-import type { EventDocument } from '../../models/Event';
-import { AppError } from '../../utils/AppError';
-import { toEventResponse } from '../events/events.service';
-import type { EventResponse } from '../events/events.service';
-import type { AddSeatsInput, BookTicketsInput } from './bookings.schemas';
+import { Booking } from '../../models/Booking.js';
+import type { BookingDocument, BookingStatus } from '../../models/Booking.js';
+import { Event } from '../../models/Event.js';
+import type { EventDocument } from '../../models/Event.js';
+import { AppError } from '../../utils/AppError.js';
+import { toEventResponse } from '../events/events.service.js';
+import type { EventResponse } from '../events/events.service.js';
+import type { AddSeatsInput, BookTicketsInput } from './bookings.schemas.js';
 
 export interface BookingResponse {
   id: string;

@@ -1,13 +1,13 @@
 import type { Request, RequestHandler } from 'express';
-import { AppError } from '../../utils/AppError';
-import type { AddSeatsInput, BookTicketsInput } from './bookings.schemas';
+import { AppError } from '../../utils/AppError.js';
+import type { AddSeatsInput, BookTicketsInput } from './bookings.schemas.js';
 import {
   addSeats,
   bookTickets,
   cancelBooking,
   getBookingStats,
   listMyBookings,
-} from './bookings.service';
+} from './bookings.service.js';
 
 const getUserId = (req: Request): string => {
   if (!req.user) {

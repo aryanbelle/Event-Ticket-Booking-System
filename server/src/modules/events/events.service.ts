@@ -1,10 +1,10 @@
 import { isValidObjectId } from 'mongoose';
 import type { QueryFilter } from 'mongoose';
-import { Event } from '../../models/Event';
-import type { EventCategory, EventDocument } from '../../models/Event';
-import { AppError } from '../../utils/AppError';
-import { isDuplicateKeyError } from '../../utils/mongoErrors';
-import type { CreateEventInput, SearchEventsQuery, UpdateEventInput } from './events.schemas';
+import { Event } from '../../models/Event.js';
+import type { EventCategory, EventDocument } from '../../models/Event.js';
+import { AppError } from '../../utils/AppError.js';
+import { isDuplicateKeyError } from '../../utils/mongoErrors.js';
+import type { CreateEventInput, SearchEventsQuery, UpdateEventInput } from './events.schemas.js';
 
 export interface EventResponse {
   id: string;

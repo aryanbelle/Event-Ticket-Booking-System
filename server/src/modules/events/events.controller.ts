@@ -6,8 +6,8 @@ import {
   listUpcomingEvents,
   searchEvents,
   updateEvent,
-} from './events.service';
-import type { CreateEventInput, SearchEventsQuery, UpdateEventInput } from './events.schemas';
+} from './events.service.js';
+import type { CreateEventInput, SearchEventsQuery, UpdateEventInput } from './events.schemas.js';
 
 export const create: RequestHandler<Record<string, never>, unknown, CreateEventInput> = async (
   req,

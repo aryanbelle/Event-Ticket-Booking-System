@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
-import { env } from '../config/env';
-import { connectDatabase, disconnectDatabase } from '../db/connect';
+import { env } from '../config/env.js';
+import { connectDatabase, disconnectDatabase } from '../db/connect.js';
 
 const useTestDatabase = process.argv.includes('--test');
 

@@ -1,7 +1,7 @@
 import type { ErrorRequestHandler, RequestHandler } from 'express';
 import { ZodError } from 'zod';
-import { AppError } from '../utils/AppError';
-import { isDuplicateKeyError } from '../utils/mongoErrors';
+import { AppError } from '../utils/AppError.js';
+import { isDuplicateKeyError } from '../utils/mongoErrors.js';
 
 const errorResponse = (code: string, message: string, details?: unknown) => ({
   error: {

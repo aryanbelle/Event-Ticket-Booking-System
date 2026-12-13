@@ -1,9 +1,9 @@
 import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
 import { z } from 'zod';
-import { env } from '../config/env';
-import { connectDatabase, disconnectDatabase } from '../db/connect';
-import { User } from '../models/User';
+import { env } from '../config/env.js';
+import { connectDatabase, disconnectDatabase } from '../db/connect.js';
+import { User } from '../models/User.js';
 
 const seedEnvSchema = z.object({
   ADMIN_NAME: z.string().trim().min(2).max(80).default('StagePass Admin'),

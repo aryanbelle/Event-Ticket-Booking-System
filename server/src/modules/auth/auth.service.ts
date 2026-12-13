@@ -1,11 +1,11 @@
 import bcrypt from 'bcryptjs';
-import { env } from '../../config/env';
-import { User } from '../../models/User';
-import type { UserDocument, UserRole } from '../../models/User';
-import { AppError } from '../../utils/AppError';
-import { signAccessToken } from '../../utils/jwt';
-import { isDuplicateKeyError } from '../../utils/mongoErrors';
-import type { LoginInput, RegisterInput } from './auth.schemas';
+import { env } from '../../config/env.js';
+import { User } from '../../models/User.js';
+import type { UserDocument, UserRole } from '../../models/User.js';
+import { AppError } from '../../utils/AppError.js';
+import { signAccessToken } from '../../utils/jwt.js';
+import { isDuplicateKeyError } from '../../utils/mongoErrors.js';
+import type { LoginInput, RegisterInput } from './auth.schemas.js';
 
 export interface PublicUser {
   id: string;

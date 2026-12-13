@@ -1,6 +1,6 @@
 import type { RequestHandler } from 'express';
-import type { LoginInput, RegisterInput } from './auth.schemas';
-import { loginUser, registerUser } from './auth.service';
+import type { LoginInput, RegisterInput } from './auth.schemas.js';
+import { loginUser, registerUser } from './auth.service.js';
 
 export const register: RequestHandler<Record<string, never>, unknown, RegisterInput> = async (
   req,

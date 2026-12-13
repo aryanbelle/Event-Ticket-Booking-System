@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { EVENT_CATEGORIES } from '../../models/Event';
+import { EVENT_CATEGORIES } from '../../models/Event.js';
 
 const eventCodeSchema = z
   .string()

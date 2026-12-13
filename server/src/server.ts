@@ -1,6 +1,6 @@
-import { createApp } from './app';
-import { env } from './config/env';
-import { connectDatabase, disconnectDatabase } from './db/connect';
+import { createApp } from './app.js';
+import { env } from './config/env.js';
+import { connectDatabase, disconnectDatabase } from './db/connect.js';
 
 const startServer = async (): Promise<void> => {
   await connectDatabase(env.MONGODB_URI, { dbName: env.DB_NAME });

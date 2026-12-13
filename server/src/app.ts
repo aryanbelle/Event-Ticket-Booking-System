@@ -2,12 +2,12 @@ import cors from 'cors';
 import express from 'express';
 import type { RequestHandler } from 'express';
 import helmet from 'helmet';
-import { env } from './config/env';
-import { errorHandler, notFoundHandler } from './middleware/errorHandler';
-import { authRouter } from './modules/auth/auth.routes';
-import { bookingsRouter } from './modules/bookings/bookings.routes';
-import { eventsRouter } from './modules/events/events.routes';
-import { healthRouter } from './modules/health/health.routes';
+import { env } from './config/env.js';
+import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
+import { authRouter } from './modules/auth/auth.routes.js';
+import { bookingsRouter } from './modules/bookings/bookings.routes.js';
+import { eventsRouter } from './modules/events/events.routes.js';
+import { healthRouter } from './modules/health/health.routes.js';
 
 const allowedOrigins = env.CORS_ORIGIN.split(',')
   .map((origin) => origin.trim())

@@ -1,6 +1,6 @@
 import type { RequestHandler } from 'express';
-import { AppError } from '../utils/AppError';
-import { verifyAccessToken } from '../utils/jwt';
+import { AppError } from '../utils/AppError.js';
+import { verifyAccessToken } from '../utils/jwt.js';
 
 const AUTHENTICATION_REQUIRED = 'Authentication required';
 const INVALID_BEARER = 'A valid Bearer token is required';

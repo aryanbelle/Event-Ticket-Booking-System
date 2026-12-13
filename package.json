@@ -2,6 +2,7 @@
   "name": "event-ticket-booking-system",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "Full-stack event ticket booking system built with TDD.",
   "workspaces": [
     "server",

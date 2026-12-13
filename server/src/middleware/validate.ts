@@ -1,6 +1,6 @@
 import type { RequestHandler } from 'express';
 import type { ZodError, ZodType } from 'zod';
-import { AppError } from '../utils/AppError';
+import { AppError } from '../utils/AppError.js';
 
 const validationError = (error: ZodError): AppError =>
   new AppError(

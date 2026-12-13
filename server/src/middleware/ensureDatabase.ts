@@ -1,6 +1,6 @@
 import type { RequestHandler } from 'express';
-import { env } from '../config/env';
-import { connectDatabase } from '../db/connect';
+import { env } from '../config/env.js';
+import { connectDatabase } from '../db/connect.js';
 
 export const ensureDatabase: RequestHandler = async (_req, _res, next) => {
   try {

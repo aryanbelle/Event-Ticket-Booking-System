@@ -1,8 +1,8 @@
 import mongoose from 'mongoose';
-import { env } from '../config/env';
-import { connectDatabase, disconnectDatabase } from '../db/connect';
-import { Event } from '../models/Event';
-import type { EventCategory } from '../models/Event';
+import { env } from '../config/env.js';
+import { connectDatabase, disconnectDatabase } from '../db/connect.js';
+import { Event } from '../models/Event.js';
+import type { EventCategory } from '../models/Event.js';
 
 interface DemoEvent {
   eventCode: string;

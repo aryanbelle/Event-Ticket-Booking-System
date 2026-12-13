@@ -32,6 +32,7 @@ yarn-error.log*
 .vite/
 .turbo/
 .vitest/
+.vercel/
 
 # Editors and OS
 .DS_Store
